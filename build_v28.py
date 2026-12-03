@@ -2,7 +2,8 @@
 """OASEED 브랜드 페이지 v28 빌더 (2026-12-03 14:44 대표님: "지금까지 확보된 자산으로 브랜드 페이지 심층 업데이트 실행할 것. 서체 변경 허용").
 실행: python3 build_v28.py  → index.html (자산은 assets/v28/ 파일 참조, base64 내장 없음). 실행 기기: 클라우드 컨테이너 또는 저장소를 받은 PC.
 원칙: 효능·질병 표현 0 / 배도라지에 유기농 0 / 커큐민은 원료 30mg·환산 약 3.6mg 병기 / 제조원·소재지·번호 0 / 회사명·아산 0 / '착즙'은 원재료명 인용에만."""
-import re, pathlib
+import re, pathlib, os
+THEME = os.environ.get('OASEED_THEME', '')   # '' 현행 · 'b' 컬러블록 · 'c' 레트로 (12-04 무드 검토안)
 HERE = pathlib.Path(__file__).parent
 U = 'https://onllkorea-dotcom.github.io/oaseed-site/'
 IG, SS = 'https://www.instagram.com/oaseed.official/', 'https://naver.me/5n3aMclh'
@@ -29,7 +30,22 @@ def product(cls, img, pouch, name_ko, name_en, sub, main_ko, main_en, kcal, carb
  <div class="btns"><a class="btn" href="{coupang}" target="_blank" rel="noopener">{t('쿠팡에서 보기','View on Coupang')}</a><a class="btn ghost" href="{SS}" target="_blank" rel="noopener">{t('스마트스토어','Smart Store')}</a></div></div>
 </article>'''
 
-CSS = open(HERE / 'v28.css', encoding='utf-8').read()
+HERO_OLD = f'''<section id="top" class="hero"><div class="wall"></div><div class="floor"></div><div class="sun"></div>
+ <div class="ht"><p class="kick">OASEED · OASIS + SEED</p>
+ <h1>{t('하루에 하나씩,<br>작은 씨앗을<br>심는 일.','One small<br>seed a day.<br>Slowly.')}</h1>
+ <p class="tag">{t('아빠가 설계한 우리 아이 영양 레시피','A recipe a dad designed for his own kid')}</p>
+ <div class="btns"><a class="btn" href="#products">{t('두 가지 제품 보기','See the two juices')}</a><a class="btn ghost" href="#story">{t('만든 이야기','How it started')}</a></div></div>
+ <div class="hv"><img class="h-box" src="assets/v28/r/duo_fronts.webp" alt="{'OASEED 사과주스 상자와 배도라지주스 상자'}" width="1400" height="474"><img class="h-p1" src="assets/v28/r/apple_Q20R.webp" alt="" width="520" height="1062"><img class="h-p2" src="assets/v28/r/pear_Q20L.webp" alt="" width="520" height="1062"></div>
+</section>'''
+HERO_NEW = f'''<section id="top" class="hero2"><picture><source media="(max-width:900px)" srcset="assets/v28/plate_{THEME}_m.webp"><img class="pl" src="assets/v28/plate_{THEME}.webp" alt="" width="2560" height="1086"></picture>
+ <div class="h2t"><p class="kick">OASEED · OASIS + SEED</p>
+ <h1>{t('하루에 하나씩,<br>작은 씨앗을 심는 일.','One small seed a day.<br>Slowly.')}</h1>
+ <p class="tag">{t('아빠가 설계한 우리 아이 영양 레시피','A recipe a dad designed for his own kid')}</p>
+ <div class="btns"><a class="btn" href="#products">{t('두 가지 제품 보기','See the two juices')}</a><a class="btn ghost" href="#story">{t('만든 이야기','How it started')}</a></div></div>
+ <div class="h2v"><img class="h-box" src="assets/v28/r/duo_fronts.webp" alt="OASEED 사과주스 상자와 배도라지주스 상자" width="1400" height="474"><img class="h-p1" src="assets/v28/r/apple_Q20R.webp" alt="" width="520" height="1062"><img class="h-p2" src="assets/v28/r/pear_Q20L.webp" alt="" width="520" height="1062"></div>
+</section>'''
+HERO = HERO_NEW if THEME else HERO_OLD
+CSS = open(HERE / 'v28.css', encoding='utf-8').read() + (open(HERE / 'v28_mood.css', encoding='utf-8').read() if THEME else '')
 JS = open(HERE / 'v28.js', encoding='utf-8').read()
 DESC = 'OASEED 오아시드. 하루에 하나씩, 작은 씨앗을 심는 일. 골든 커큐민 유기농 사과주스와 배도라지주스, 60mL 14포.'
 html = f'''<!doctype html><html lang="ko" data-lang="ko"><head><meta charset="utf-8">
@@ -39,20 +55,14 @@ html = f'''<!doctype html><html lang="ko" data-lang="ko"><head><meta charset="ut
 <meta property="og:image" content="{U}assets/og.jpg"><meta property="og:url" content="{U}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{U}assets/og.jpg"><meta name="theme-color" content="#FFC93A">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Gowun+Batang:wght@400;700&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Black+Han+Sans&family=Gowun+Batang:wght@400;700&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<style>{CSS}</style></head><body>
+<style>{CSS}</style></head><body class="t-{THEME}">
 <header class="nav"><a class="wm" href="#top" aria-label="OASEED"><img src="assets/v28/wordmark.svg" alt="OASEED" width="104" height="36"></a>
 <nav><a href="#story">{t('이야기','Story')}</a><a href="#products">{t('제품','Products')}</a><a href="#inside">{t('한 포 안에','Inside')}</a><a href="#gallery">{t('포스터','Posters')}</a><a href="#faq">{t('질문','FAQ')}</a><a class="cta" href="#shop">{t('구매','Shop')}</a></nav>
 <button id="lang" aria-label="language">EN</button></header>
 
-<section id="top" class="hero"><div class="wall"></div><div class="floor"></div><div class="sun"></div>
- <div class="ht"><p class="kick">OASEED · OASIS + SEED</p>
- <h1>{t('하루에 하나씩,<br>작은 씨앗을<br>심는 일.','One small<br>seed a day.<br>Slowly.')}</h1>
- <p class="tag">{t('아빠가 설계한 우리 아이 영양 레시피','A recipe a dad designed for his own kid')}</p>
- <div class="btns"><a class="btn" href="#products">{t('두 가지 제품 보기','See the two juices')}</a><a class="btn ghost" href="#story">{t('만든 이야기','How it started')}</a></div></div>
- <div class="hv"><img class="h-box" src="assets/v28/r/duo_fronts.webp" alt="{'OASEED 사과주스 상자와 배도라지주스 상자'}" width="1400" height="474"><img class="h-p1" src="assets/v28/r/apple_Q20R.webp" alt="" width="520" height="1062"><img class="h-p2" src="assets/v28/r/pear_Q20L.webp" alt="" width="520" height="1062"></div>
-</section>
+{HERO}
 
 <div class="tick" aria-hidden="true"><div>{'<span>60mL</span><span>✳</span><span>14 POUCHES</span><span>✳</span><span>ORGANIC APPLE</span><span>✳</span><span>PEAR &amp; DORAJI</span><span>✳</span><span>5 ZERO</span><span>✳</span><span>2-WEEKS PLAN</span><span>✳</span>'*4}</div></div>
 
@@ -160,4 +170,8 @@ assert len(bad) == len(ok_quote) == 2, bad
 assert not re.search(r'\bONL\b', vis), 'ONL'
 assert not re.search(r'유기농\s?배|organic pear', vis, flags=re.I), 'pear organic'
 for m in re.finditer(r'30mg', vis): assert '3.6mg' in vis[m.start():m.start()+60], 'curcumin pair'
-(HERE / 'index.html').write_text(html, encoding='utf-8'); print('index.html', len(html), 'gate ok')
+if THEME:   # 검토용: mood-b/ · mood-c/ 에 따로 내고 검색 노출을 막는다. 현행 index.html 은 건드리지 않는다.
+    html = html.replace('assets/', '../assets/').replace(U + '../assets/', U + 'assets/').replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">')
+    out = HERE / f'mood-{THEME}'; out.mkdir(exist_ok=True); (out / 'index.html').write_text(html, encoding='utf-8'); print(out, len(html), 'gate ok')
+else:
+    (HERE / 'index.html').write_text(html, encoding='utf-8'); print('index.html', len(html), 'gate ok')
