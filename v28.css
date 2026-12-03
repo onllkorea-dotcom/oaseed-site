@@ -89,3 +89,16 @@ footer{background:var(--ink);color:var(--cr);padding:56px 0 64px;font-size:14px}
 @media (max-width:900px){section{padding:76px 0}.nav nav a:not(.cta){display:none}.hero{grid-template-columns:1fr;padding-top:96px;min-height:auto}.ht{padding:0 24px}.hv{height:52vw;min-height:250px;margin:28px 0 0}.h-box{width:80%;left:10%;bottom:9vw}.h-p1{left:2%;bottom:6vw}.h-p2{right:2%;bottom:6vw}.hero .floor{height:17vw}.hero .sun{width:70vw;height:70vw;top:auto;bottom:22vw;right:-30vw}
 .cols,.grid6,.g4{grid-template-columns:1fr}.n2{transform:none}.g4{gap:62px}.pd,.pd.pr{grid-template-columns:1fr}.pd.pr .pdv{order:0}.pdv{min-height:300px}.pdt{padding:28px 22px}.z5{grid-template-columns:repeat(2,1fr)}.shop .wrap{grid-template-columns:1fr}.news li{grid-template-columns:86px 1fr}.ps,.ps img{width:200px}.ps img{height:250px}}
 @media (prefers-reduced-motion:reduce){.tick div,.mqi{animation:none}.mq{overflow-x:auto}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* 왜 다른가 */
+.why{list-style:none;display:grid;gap:14px;margin:38px 0 56px;max-width:900px}.why li{display:grid;grid-template-columns:76px 1fr;gap:18px;align-items:start;background:var(--cr);border:2px solid var(--ink);border-radius:22px;padding:24px 26px}
+.why b{font-family:var(--disp);font-weight:900;font-size:46px;line-height:1;color:var(--r)}.why h3{font-size:22px}.inside .sub{font-size:15px;letter-spacing:.14em;margin-bottom:18px;font-family:var(--kick);font-weight:800}
+.cd>span{display:inline-block;font-family:var(--kick);font-weight:800;font-size:12.5px;letter-spacing:.04em;background:var(--ink);color:var(--cr);padding:4px 10px;border-radius:999px;margin-bottom:12px}
+@media (max-width:900px){.why li{grid-template-columns:54px 1fr;padding:20px 18px}.why b{font-size:34px}}
+
+/* 하루의 장면: 사진 카드 */
+.g4.pic{margin-top:40px;gap:16px}.scp{position:relative;border-radius:22px;overflow:hidden;border:2px solid var(--ink);background:var(--cr)}
+.scp img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}.scp:hover img{transform:scale(1.05)}
+.scp figcaption{padding:18px 20px 22px;position:relative}.scp figcaption b{position:absolute;top:-30px;left:16px;font-family:var(--disp);font-weight:900;font-size:22px;background:var(--ink);color:var(--y);width:48px;height:48px;border-radius:50%;display:grid;place-items:center}
+.scp h3{margin-top:14px;font-size:19px}.scp p{font-size:15px}
+@media (max-width:900px){.g4.pic{grid-template-columns:1fr 1fr;gap:12px}.scp h3{font-size:16px}.scp p{font-size:13.5px}.scp figcaption{padding:14px 14px 18px}}
