@@ -7,6 +7,7 @@ import re, pathlib, os
 ED = os.environ.get('OASEED_ED', 'ko'); assert ED in ('ko', 'en')
 THEME = 'c' if ED == 'ko' else 'b'
 DAY = 'day' if ED == 'ko' else 'dayb'
+PL = 'c2' if ED == 'ko' else 'b'   # c2 = 벽 종이에 포스터를 붙인 레트로 판(12-04 08:43)
 HERE = pathlib.Path(__file__).parent
 U = 'https://onllkorea-dotcom.github.io/oaseed-site/'
 IG, SS = 'https://www.instagram.com/oaseed.official/', 'https://naver.me/5n3aMclh'
@@ -53,13 +54,13 @@ HERO_OLD = f'''<section id="top" class="hero"><div class="wall"></div><div class
  <div class="btns"><a class="btn" href="#products">{t('두 가지 제품 보기','See the two juices')}</a><a class="btn ghost" href="#story">{t('만든 이야기','How it started')}</a></div></div>
  <div class="hv"><img class="h-box" src="assets/v28/r/duo_fronts.webp" alt="{'OASEED 사과주스 상자와 배도라지주스 상자'}" width="1400" height="474"><img class="h-p1" src="assets/v28/r/apple_Q20R.webp" alt="" width="520" height="1062"><img class="h-p2" src="assets/v28/r/pear_Q20L.webp" alt="" width="520" height="1062"></div>
 </section>'''
-TRIO_H = 931
-HERO_NEW = f'''<section id="top" class="hero2"><picture><source media="(max-width:900px)" srcset="assets/v28/plate_{THEME}_m.webp"><img class="pl" src="assets/v28/plate_{THEME}.webp" alt="" width="2560" height="1086"></picture>
+TRIO_H = 931; GW, GH = 1848, 1001
+HERO_NEW = f'''<section id="top" class="hero2"><picture><source media="(max-width:900px)" srcset="assets/v28/plate_{PL}_m.webp"><img class="pl" src="assets/v28/plate_{PL}.webp" alt="" width="2560" height="1086"></picture>
  <div class="h2t"><p class="kick">OASEED · OASIS + SEED</p>
  <h1>{t('하루에 하나씩,<br>작은 씨앗을<br>심는 일.','One small<br>seed a day.<br>Slowly.')}</h1>
  <p class="tag">{t('아빠가 설계한 우리 아이 영양 레시피','A recipe a dad designed for his own kid')}</p>
  <div class="btns"><a class="btn" href="#products">{t('두 가지 제품 보기','See the two juices')}</a><a class="btn ghost" href="#story">{t('만든 이야기','How it started')}</a></div></div>
- <div class="h2v"><img class="h-box" src="assets/v28/r/trio.webp" alt="OASEED 사과주스 상자와 배도라지주스 상자" width="1300" height="{TRIO_H}"><img class="h-p1" src="assets/v28/r/apple_Q20R.webp" alt="" width="520" height="1062"><img class="h-p2" src="assets/v28/r/pear_Q20L.webp" alt="" width="520" height="1062"></div>
+ <div class="h2v"><img class="h-box" src="assets/v28/r/hero_group.webp" alt="{t('OASEED 사과주스·배도라지주스 상자와 파우치','OASEED apple and pear &amp; doraji boxes with pouches')}" width="{GW}" height="{GH}"></div>
 </section>'''
 HERO = HERO_NEW if THEME else HERO_OLD
 CSS = open(HERE / 'v28.css', encoding='utf-8').read() + (open(HERE / 'v28_mood.css', encoding='utf-8').read() if THEME else '')
@@ -73,7 +74,7 @@ html = f'''<!doctype html><html lang="{ED}" data-lang="{ED}"><head><meta charset
 <meta property="og:image" content="{U}assets/og.jpg"><meta property="og:url" content="{U}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="{'ko_KR' if ED == 'ko' else 'en_US'}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{U}assets/og.jpg"><meta name="theme-color" content="#FFC93A">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Black+Han+Sans&family=Gowun+Batang:wght@400;700&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Black+Han+Sans&family=Hahmlet:wght@800&family=Gowun+Batang:wght@400;700&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>{CSS}</style></head><body class="t-{THEME}">
 <header class="nav"><a class="wm" href="#top" aria-label="OASEED"><img src="assets/v28/wordmark.svg" alt="OASEED" width="104" height="36"></a>

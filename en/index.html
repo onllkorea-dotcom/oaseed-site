@@ -6,7 +6,7 @@
 <meta property="og:image" content="https://onllkorea-dotcom.github.io/oaseed-site/assets/og.jpg"><meta property="og:url" content="https://onllkorea-dotcom.github.io/oaseed-site/"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://onllkorea-dotcom.github.io/oaseed-site/assets/og.jpg"><meta name="theme-color" content="#FFC93A">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Black+Han+Sans&family=Gowun+Batang:wght@400;700&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Black+Han+Sans&family=Hahmlet:wght@800&family=Gowun+Batang:wght@400;700&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>:root{--y:#FFC93A;--r:#D7382B;--rd:#C8322B;--g:#17472D;--ink:#231916;--cr:#FFF6E4;--sand:#F6DDB0;--vio:#5B2A6E;--co:#2449C9;--ap:#57B947;
 --disp:'Fraunces','Gowun Batang',serif;--ko:'Gowun Batang','Fraunces',serif;--body:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;--kick:'Inter','Pretendard Variable',sans-serif}
@@ -123,7 +123,7 @@ footer{background:var(--ink);color:var(--cr);padding:56px 0 64px;font-size:14px}
 @keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 .h2v{position:absolute;z-index:2;animation:rise .9s cubic-bezier(.2,.8,.2,1) .15s both}@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.96)}to{opacity:1;transform:none}}
 .h2v img{filter:drop-shadow(0 18px 12px rgba(40,10,0,.32))}.h2v .h-box{position:static;width:100%}
-.h2v .h-p1,.h2v .h-p2{position:absolute;width:15%;bottom:-5%;animation:bob 4.6s ease-in-out infinite}.h2v .h-p1{left:-11%;--r:-5deg}.h2v .h-p2{right:-9%;--r:5deg;animation-delay:-2.3s}
+
 @keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-9px) rotate(calc(var(--r)*.5))}}
 /* 포스터 벽 · 띠 */
 .wall5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;height:860px;overflow:hidden;margin-top:44px;padding:0 16px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 91%,transparent 100%)}
@@ -135,7 +135,7 @@ footer{background:var(--ink);color:var(--cr);padding:56px 0 64px;font-size:14px}
 .ps{transition:transform .25s}.ps:hover{transform:translateY(-6px) rotate(-1.2deg)}
 /* B 컬러블록 */
 .t-b{--y:#FFCB3D;--r:#E8432F;--rd:#D2331F;--co:#1F4FD0;--ink:#1B1512;--cr:#FFF7E6}
-.t-b .h2t{}.t-b .hero2 h1{color:var(--co)}.t-b .h2t .tag{color:var(--rd)}.t-b .h2v{left:39vw;width:30vw;bottom:8%}
+.t-b .h2t{}.t-b .hero2 h1{color:var(--co)}.t-b .h2t .tag{color:var(--rd)}.t-b .h2v{left:37vw;width:min(34vw,62svh);bottom:7%}
 [data-lang=ko] .t-b h1,[data-lang=ko] .t-b h2{font-family:'Black Han Sans','Pretendard Variable',sans-serif;font-weight:400;letter-spacing:-.01em;line-height:1.16}
 .t-b .story{background:var(--y)}.t-b .story h2{color:var(--co)}.t-b .note{border-width:3px;box-shadow:9px 9px 0 var(--co)}.t-b .n2{box-shadow:9px 9px 0 var(--r)}.t-b .n3{box-shadow:9px 9px 0 var(--ink)}.t-b .sign{color:var(--ink)}
 .t-b .products h2{color:var(--r)}.t-b .ap .pdv{background:linear-gradient(180deg,var(--y) 0 72%,var(--r) 72%)}.t-b .pr .pdv{background:linear-gradient(180deg,var(--co) 0 72%,var(--y) 72%)}.t-b .pd{border-width:3px}
@@ -145,7 +145,7 @@ footer{background:var(--ink);color:var(--cr);padding:56px 0 64px;font-size:14px}
 /* C 레트로 키즈룸 */
 .t-c{--y:#F7C948;--r:#C9463A;--rd:#B23A30;--g:#2F6B4A;--co:#2F5DAA;--ink:#3A2418;--cr:#FFF9EC;--sand:#F9E6BC}
 .t-c{background:var(--cr)}.t-c .nav{background:rgba(249,230,188,.92);border-bottom-color:var(--ink)}
-.t-c .h2t{left:14vw;top:39%}.t-c .hero2 h1{color:var(--rd)}.t-c .h2t .tag{color:var(--g)}.t-c .h2v{left:30vw;width:24vw;bottom:2%}
+.t-c .h2t{left:31vw;width:30vw;top:37%}.t-c .hero2 h1{color:var(--rd)}.t-c .h2t .tag{color:var(--g)}.t-c .h2v{left:7vw;width:min(38vw,56svh);bottom:2.5%}
 .t-c section:not(.hero2)::before{content:'';position:absolute;left:0;right:0;top:0;height:28px;background:conic-gradient(var(--r) 25%,var(--cr) 0 50%,var(--r) 0 75%,var(--cr) 0) 0 0/56px 56px}
 .t-c .gallery::before,.t-c .zero::before{opacity:.9}
 .t-c .tick{background:var(--r);color:var(--cr);border-color:var(--r)}
@@ -160,13 +160,15 @@ footer{background:var(--ink);color:var(--cr);padding:56px 0 64px;font-size:14px}
 .t-c .gallery{background:var(--rd)}.t-c .day{background:var(--cr)}.t-c .sc{border:0;box-shadow:0 8px 18px rgba(90,50,20,.13);background:#FFFDF6}
 .t-c .faq{background:var(--sand)}.t-c .faq h2{color:var(--rd)}.t-c .news{background:var(--g)}.t-c .shop{background:var(--y);color:var(--ink)}.t-c .shop .kick{color:var(--rd)}.t-c .qr{color:var(--ink)}
 .t-c .btn{border-radius:10px}.t-c .links a{border-radius:10px}
-@media (max-width:900px){.h2t .tag{background:var(--cr);display:inline-block;padding:4px 10px;border-radius:8px}.hero2{height:auto;aspect-ratio:4/5.7;min-height:0;max-height:none}.hero2 h1,[data-lang=en] .hero2 h1{font-size:9.4vw}.h2t,.t-c .h2t{left:6vw;width:80vw;top:5%;transform:none}.h2t .btn{min-height:44px;padding:0 18px;font-size:14.5px}
-.t-b .hero2 .pl{object-position:88% bottom}.t-b .h2v{left:30vw;width:50vw;bottom:7%}.t-c .h2v{left:30vw;width:42vw;bottom:2.5%}.wall5{grid-template-columns:repeat(3,1fr);height:640px;gap:10px;padding:0 10px}.wc:nth-child(n+4){display:none}.wci{gap:10px}.strip .ps,.strip .ps img{width:140px}.strip .ps img{height:175px}}
+@media (max-width:900px){.h2t .tag{background:var(--cr);display:inline-block;padding:4px 10px;border-radius:8px}.hero2{height:auto;aspect-ratio:4/5.7;min-height:0;max-height:none}.hero2 h1,[data-lang=en] .hero2 h1{font-size:9.4vw}.h2t,.t-c .h2t{left:6vw;width:86vw;top:5%;transform:none}.h2t .btn{min-height:44px;padding:0 18px;font-size:14.5px}
+.t-b .hero2 .pl{object-position:88% bottom}.t-b .h2v{left:22vw;width:72vw;bottom:6%}.t-c .h2v{left:8vw;width:80vw;bottom:2%}.wall5{grid-template-columns:repeat(3,1fr);height:640px;gap:10px;padding:0 10px}.wc:nth-child(n+4){display:none}.wci{gap:10px}.strip .ps,.strip .ps img{width:140px}.strip .ps img{height:175px}}
 @media (prefers-reduced-motion:reduce){.hero2 .pl,.h2t>*,.h2v,.h2v .h-p1,.h2v .h-p2,.wci{animation:none;opacity:1}.wall5{overflow-y:auto}}
 .t-b .why li{border-width:3px;color:var(--ink)}.t-b .why b{color:var(--co)}.t-b .inside .sub,.t-b .inside .fine{color:#fff}
 .t-c .why li{border:0;border-radius:6px;box-shadow:0 8px 18px rgba(90,50,20,.13);background:#FFFDF6}.t-c .cd>span{background:var(--g)}
 html,body{overflow-x:clip}
 .t-b .scp{border-width:3px}.t-c .scp{border:0;border-radius:8px;box-shadow:0 10px 22px rgba(90,50,20,.18);background:#FFFDF6}.t-c .scp figcaption b{background:var(--rd);color:#fff}
+[data-lang=ko] .t-c h1,[data-lang=ko] .t-c h2{font-family:'Hahmlet','Gowun Batang',serif;font-weight:800;letter-spacing:-.035em;line-height:1.2}
+.t-c .h2t .tag{font-size:clamp(17px,1.75vw,25px)}.t-c .h2t .kick{font-size:14px}
 </style></head><body class="t-b">
 <header class="nav"><a class="wm" href="#top" aria-label="OASEED"><img src="../assets/v28/wordmark.svg" alt="OASEED" width="104" height="36"></a>
 <nav><a href="#story">Story</a><a href="#products">Products</a><a href="#inside">Why different</a><a href="#gallery">Posters</a><a href="#faq">FAQ</a><a class="cta" href="#shop">Shop</a></nav>
@@ -177,7 +179,7 @@ html,body{overflow-x:clip}
  <h1>One small<br>seed a day.<br>Slowly.</h1>
  <p class="tag">A recipe a dad designed for his own kid</p>
  <div class="btns"><a class="btn" href="#products">See the two juices</a><a class="btn ghost" href="#story">How it started</a></div></div>
- <div class="h2v"><img class="h-box" src="../assets/v28/r/trio.webp" alt="OASEED 사과주스 상자와 배도라지주스 상자" width="1300" height="931"><img class="h-p1" src="../assets/v28/r/apple_Q20R.webp" alt="" width="520" height="1062"><img class="h-p2" src="../assets/v28/r/pear_Q20L.webp" alt="" width="520" height="1062"></div>
+ <div class="h2v"><img class="h-box" src="../assets/v28/r/hero_group.webp" alt="OASEED apple and pear &amp; doraji boxes with pouches" width="1848" height="1001"></div>
 </section>
 
 <div class="tick" aria-hidden="true"><div><span>60mL</span><span>✳</span><span>14 POUCHES</span><span>✳</span><span>ORGANIC APPLE</span><span>✳</span><span>PEAR &amp; DORAJI</span><span>✳</span><span>5 ZERO</span><span>✳</span><span>2-WEEKS PLAN</span><span>✳</span><span>60mL</span><span>✳</span><span>14 POUCHES</span><span>✳</span><span>ORGANIC APPLE</span><span>✳</span><span>PEAR &amp; DORAJI</span><span>✳</span><span>5 ZERO</span><span>✳</span><span>2-WEEKS PLAN</span><span>✳</span><span>60mL</span><span>✳</span><span>14 POUCHES</span><span>✳</span><span>ORGANIC APPLE</span><span>✳</span><span>PEAR &amp; DORAJI</span><span>✳</span><span>5 ZERO</span><span>✳</span><span>2-WEEKS PLAN</span><span>✳</span><span>60mL</span><span>✳</span><span>14 POUCHES</span><span>✳</span><span>ORGANIC APPLE</span><span>✳</span><span>PEAR &amp; DORAJI</span><span>✳</span><span>5 ZERO</span><span>✳</span><span>2-WEEKS PLAN</span><span>✳</span></div></div>
