@@ -37,7 +37,7 @@ ING_P = '배착즙액(배 100%, 국산) 99.76%, 수용성커큐민(커큐민 12%
 
 def product(cls, img, pouch, name_ko, name_en, sub, main_ko, main_en, kcal, carb, sugar, ing, coupang):
     return f'''<article class="pd {cls}">
- <div class="pdv"><img class="bx" src="assets/v28/r/{img}.webp" alt="{name_en} box" loading="lazy"><img class="pc" src="assets/v28/r/{pouch}.webp" alt="{name_en} pouch" loading="lazy"></div>
+ <div class="pdv"><img class="un" src="assets/v28/r/unit_{'apple' if cls == 'ap' else 'pear'}.webp" alt="{t(name_ko, name_en)}" loading="lazy" width="1380" height="904"></div>
  <div class="pdt"><p class="kick">{sub}</p><h3>{t(name_ko, name_en)}</h3>
  <dl><div><dt>{t('과일','Fruit')}</dt><dd>{t(main_ko, main_en)}</dd></div>
  <div><dt>{t('커큐민','Curcumin')}</dt><dd>{t('수용성커큐민(원료) 30mg/포','Water-soluble curcumin (ingredient) 30mg per pouch')}</dd></div>
@@ -54,7 +54,7 @@ HERO_OLD = f'''<section id="top" class="hero"><div class="wall"></div><div class
  <div class="btns"><a class="btn" href="#products">{t('두 가지 제품 보기','See the two juices')}</a><a class="btn ghost" href="#story">{t('만든 이야기','How it started')}</a></div></div>
  <div class="hv"><img class="h-box" src="assets/v28/r/duo_fronts.webp" alt="{'OASEED 사과주스 상자와 배도라지주스 상자'}" width="1400" height="474"><img class="h-p1" src="assets/v28/r/apple_Q20R.webp" alt="" width="520" height="1062"><img class="h-p2" src="assets/v28/r/pear_Q20L.webp" alt="" width="520" height="1062"></div>
 </section>'''
-TRIO_H = 931; GW, GH = 1848, 1001
+TRIO_H = 931; GW, GH = 2110, 952
 HERO_NEW = f'''<section id="top" class="hero2"><picture><source media="(max-width:900px)" srcset="assets/v28/plate_{PL}_m.webp"><img class="pl" src="assets/v28/plate_{PL}.webp" alt="" width="2560" height="1086"></picture>
  <div class="h2t"><p class="kick">OASEED · OASIS + SEED</p>
  <h1>{t('하루에 하나씩,<br>작은 씨앗을<br>심는 일.','One small<br>seed a day.<br>Slowly.')}</h1>

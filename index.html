@@ -112,6 +112,7 @@ footer{background:var(--ink);color:var(--cr);padding:56px 0 64px;font-size:14px}
 .scp figcaption{padding:18px 20px 22px;position:relative}.scp figcaption b{position:absolute;top:-30px;left:16px;font-family:var(--disp);font-weight:900;font-size:22px;background:var(--ink);color:var(--y);width:48px;height:48px;border-radius:50%;display:grid;place-items:center}
 .scp h3{margin-top:14px;font-size:19px}.scp p{font-size:15px}
 @media (max-width:900px){.g4.pic{grid-template-columns:1fr 1fr;gap:12px}.scp h3{font-size:16px}.scp p{font-size:13.5px}.scp figcaption{padding:14px 14px 18px}}
+.pdv .un{width:86%;filter:drop-shadow(0 16px 12px rgba(0,0,0,.26))}
 /* ── 12-04 무드 검토안: 히어로를 성수 팝업 세트 사진(가로 판)으로 ── */
 .hero2{position:relative;margin-top:64px;height:calc(100svh - 64px);min-height:600px;max-height:920px;overflow:hidden;padding:0}
 .hero2 .pl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom;animation:kb 26s ease-in-out infinite alternate;transform-origin:50% 100%}
@@ -135,7 +136,7 @@ footer{background:var(--ink);color:var(--cr);padding:56px 0 64px;font-size:14px}
 .ps{transition:transform .25s}.ps:hover{transform:translateY(-6px) rotate(-1.2deg)}
 /* B 컬러블록 */
 .t-b{--y:#FFCB3D;--r:#E8432F;--rd:#D2331F;--co:#1F4FD0;--ink:#1B1512;--cr:#FFF7E6}
-.t-b .h2t{}.t-b .hero2 h1{color:var(--co)}.t-b .h2t .tag{color:var(--rd)}.t-b .h2v{left:37vw;width:min(34vw,62svh);bottom:7%}
+.t-b .h2t{}.t-b .hero2 h1{color:var(--co)}.t-b .h2t .tag{color:var(--rd)}.t-b .h2v{left:35vw;width:min(36vw,70svh);bottom:6%}
 [data-lang=ko] .t-b h1,[data-lang=ko] .t-b h2{font-family:'Black Han Sans','Pretendard Variable',sans-serif;font-weight:400;letter-spacing:-.01em;line-height:1.16}
 .t-b .story{background:var(--y)}.t-b .story h2{color:var(--co)}.t-b .note{border-width:3px;box-shadow:9px 9px 0 var(--co)}.t-b .n2{box-shadow:9px 9px 0 var(--r)}.t-b .n3{box-shadow:9px 9px 0 var(--ink)}.t-b .sign{color:var(--ink)}
 .t-b .products h2{color:var(--r)}.t-b .ap .pdv{background:linear-gradient(180deg,var(--y) 0 72%,var(--r) 72%)}.t-b .pr .pdv{background:linear-gradient(180deg,var(--co) 0 72%,var(--y) 72%)}.t-b .pd{border-width:3px}
@@ -145,7 +146,7 @@ footer{background:var(--ink);color:var(--cr);padding:56px 0 64px;font-size:14px}
 /* C 레트로 키즈룸 */
 .t-c{--y:#F7C948;--r:#C9463A;--rd:#B23A30;--g:#2F6B4A;--co:#2F5DAA;--ink:#3A2418;--cr:#FFF9EC;--sand:#F9E6BC}
 .t-c{background:var(--cr)}.t-c .nav{background:rgba(249,230,188,.92);border-bottom-color:var(--ink)}
-.t-c .h2t{left:31vw;width:30vw;top:37%}.t-c .hero2 h1{color:var(--rd)}.t-c .h2t .tag{color:var(--g)}.t-c .h2v{left:7vw;width:min(38vw,56svh);bottom:2.5%}
+.t-c .h2t{left:6vw;width:38vw;top:35%}.t-c .hero2 h1{color:var(--rd)}.t-c .h2t .tag{color:var(--g)}.t-c .h2v{left:5vw;width:min(41vw,68svh);bottom:2%}
 .t-c section:not(.hero2)::before{content:'';position:absolute;left:0;right:0;top:0;height:28px;background:conic-gradient(var(--r) 25%,var(--cr) 0 50%,var(--r) 0 75%,var(--cr) 0) 0 0/56px 56px}
 .t-c .gallery::before,.t-c .zero::before{opacity:.9}
 .t-c .tick{background:var(--r);color:var(--cr);border-color:var(--r)}
@@ -161,7 +162,7 @@ footer{background:var(--ink);color:var(--cr);padding:56px 0 64px;font-size:14px}
 .t-c .faq{background:var(--sand)}.t-c .faq h2{color:var(--rd)}.t-c .news{background:var(--g)}.t-c .shop{background:var(--y);color:var(--ink)}.t-c .shop .kick{color:var(--rd)}.t-c .qr{color:var(--ink)}
 .t-c .btn{border-radius:10px}.t-c .links a{border-radius:10px}
 @media (max-width:900px){.h2t .tag{background:var(--cr);display:inline-block;padding:4px 10px;border-radius:8px}.hero2{height:auto;aspect-ratio:4/5.7;min-height:0;max-height:none}.hero2 h1,[data-lang=en] .hero2 h1{font-size:9.4vw}.h2t,.t-c .h2t{left:6vw;width:86vw;top:5%;transform:none}.h2t .btn{min-height:44px;padding:0 18px;font-size:14.5px}
-.t-b .hero2 .pl{object-position:88% bottom}.t-b .h2v{left:22vw;width:72vw;bottom:6%}.t-c .h2v{left:8vw;width:80vw;bottom:2%}.wall5{grid-template-columns:repeat(3,1fr);height:640px;gap:10px;padding:0 10px}.wc:nth-child(n+4){display:none}.wci{gap:10px}.strip .ps,.strip .ps img{width:140px}.strip .ps img{height:175px}}
+.t-b .hero2 .pl{object-position:88% bottom}.t-b .h2v{left:20vw;width:76vw;bottom:6%}.t-c .h2v{left:6vw;width:86vw;bottom:2%}.wall5{grid-template-columns:repeat(3,1fr);height:640px;gap:10px;padding:0 10px}.wc:nth-child(n+4){display:none}.wci{gap:10px}.strip .ps,.strip .ps img{width:140px}.strip .ps img{height:175px}}
 @media (prefers-reduced-motion:reduce){.hero2 .pl,.h2t>*,.h2v,.h2v .h-p1,.h2v .h-p2,.wci{animation:none;opacity:1}.wall5{overflow-y:auto}}
 .t-b .why li{border-width:3px;color:var(--ink)}.t-b .why b{color:var(--co)}.t-b .inside .sub,.t-b .inside .fine{color:#fff}
 .t-c .why li{border:0;border-radius:6px;box-shadow:0 8px 18px rgba(90,50,20,.13);background:#FFFDF6}.t-c .cd>span{background:var(--g)}
@@ -179,7 +180,7 @@ html,body{overflow-x:clip}
  <h1>하루에 하나씩,<br>작은 씨앗을<br>심는 일.</h1>
  <p class="tag">아빠가 설계한 우리 아이 영양 레시피</p>
  <div class="btns"><a class="btn" href="#products">두 가지 제품 보기</a><a class="btn ghost" href="#story">만든 이야기</a></div></div>
- <div class="h2v"><img class="h-box" src="assets/v28/r/hero_group.webp" alt="OASEED 사과주스·배도라지주스 상자와 파우치" width="1848" height="1001"></div>
+ <div class="h2v"><img class="h-box" src="assets/v28/r/hero_group.webp" alt="OASEED 사과주스·배도라지주스 상자와 파우치" width="2110" height="952"></div>
 </section>
 
 <div class="tick" aria-hidden="true"><div><span>60mL</span><span>✳</span><span>14 POUCHES</span><span>✳</span><span>ORGANIC APPLE</span><span>✳</span><span>PEAR &amp; DORAJI</span><span>✳</span><span>5 ZERO</span><span>✳</span><span>2-WEEKS PLAN</span><span>✳</span><span>60mL</span><span>✳</span><span>14 POUCHES</span><span>✳</span><span>ORGANIC APPLE</span><span>✳</span><span>PEAR &amp; DORAJI</span><span>✳</span><span>5 ZERO</span><span>✳</span><span>2-WEEKS PLAN</span><span>✳</span><span>60mL</span><span>✳</span><span>14 POUCHES</span><span>✳</span><span>ORGANIC APPLE</span><span>✳</span><span>PEAR &amp; DORAJI</span><span>✳</span><span>5 ZERO</span><span>✳</span><span>2-WEEKS PLAN</span><span>✳</span><span>60mL</span><span>✳</span><span>14 POUCHES</span><span>✳</span><span>ORGANIC APPLE</span><span>✳</span><span>PEAR &amp; DORAJI</span><span>✳</span><span>5 ZERO</span><span>✳</span><span>2-WEEKS PLAN</span><span>✳</span></div></div>
@@ -210,7 +211,7 @@ html,body{overflow-x:clip}
  <p class="lead">아래 숫자는 제품 표기사항 그대로입니다. 한 포 60mL, 한 상자 14포.</p>
  <div class="pds">
  <article class="pd ap">
- <div class="pdv"><img class="bx" src="assets/v28/r/hero_apple.webp" alt="Golden Curcumin Organic Apple box" loading="lazy"><img class="pc" src="assets/v28/r/apple_F00.webp" alt="Golden Curcumin Organic Apple pouch" loading="lazy"></div>
+ <div class="pdv"><img class="un" src="assets/v28/r/unit_apple.webp" alt="골든 커큐민 유기농 사과주스" loading="lazy" width="1380" height="904"></div>
  <div class="pdt"><p class="kick">OASEED GOLDEN CURCUMIN APPLE</p><h3>골든 커큐민 유기농 사과주스</h3>
  <dl><div><dt>과일</dt><dd>유기농 사과 99.8% (스페인산)</dd></div>
  <div><dt>커큐민</dt><dd>수용성커큐민(원료) 30mg/포</dd></div>
@@ -220,7 +221,7 @@ html,body{overflow-x:clip}
  <div class="btns"><a class="btn" href="https://link.coupang.com/a/hWvabJwOce" target="_blank" rel="noopener">쿠팡에서 보기</a><a class="btn ghost" href="https://naver.me/5n3aMclh" target="_blank" rel="noopener">스마트스토어</a></div></div>
 </article>
  <article class="pd pr">
- <div class="pdv"><img class="bx" src="assets/v28/r/hero_pear.webp" alt="Golden Curcumin Pear &amp; Doraji box" loading="lazy"><img class="pc" src="assets/v28/r/pear_F00.webp" alt="Golden Curcumin Pear &amp; Doraji pouch" loading="lazy"></div>
+ <div class="pdv"><img class="un" src="assets/v28/r/unit_pear.webp" alt="골든 커큐민 배도라지주스" loading="lazy" width="1380" height="904"></div>
  <div class="pdt"><p class="kick">OASEED GOLDEN CURCUMIN PEAR &amp; DORAJI</p><h3>골든 커큐민 배도라지주스</h3>
  <dl><div><dt>과일</dt><dd>배 99.76% (국산) · 도라지농축액 0.05% (국산)</dd></div>
  <div><dt>커큐민</dt><dd>수용성커큐민(원료) 30mg/포</dd></div>

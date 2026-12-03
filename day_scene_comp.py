@@ -11,21 +11,19 @@ def put(bg,im,cx,base,w=None,h=None,sh=True):
     if sh:
         s=Image.new('RGBA',bg.size,(0,0,0,0)); d=ImageDraw.Draw(s); d.ellipse((x+im.width*.04,base-im.height*.05,x+im.width*1.12,base+im.height*.06),fill=(60,15,5,120)); s=s.filter(ImageFilter.GaussianBlur(26)); bg.alpha_composite(s)
     bg.alpha_composite(im,(x,y)); return im.height
-def scene(name,box,bx,bbase,bw,pouch,px,pbase,crop,extra=None,d='',pre='day'):
-    bg=Image.open(d+name+'.png').convert('RGBA'); b=cut(G%box); bh=put(bg,b,bx,bbase,w=bw)
-    ph=bh*.80
-    if extra: put(bg,cut(P%extra[0]),extra[1],extra[2],h=ph*extra[3])
-    put(bg,cut(P%pouch),px,pbase,h=ph*1.06)
-    out=bg.convert('RGB').crop(crop).resize((1080,1350),Image.LANCZOS); out.save(f'/home/claude/oaseed-site/assets/v28/{pre}_{name}.webp',quality=86,method=6); return out
-o=[scene('bag','hero_apple',1160,1960,760,'apple_Q20L',730,2050,(60,479,1520,2304)),
-   scene('door','hero_pear',640,1960,760,'pear_Q20R',1090,2050,(150,479,1610,2304)),
-   scene('play','hero_apple',1200,1800,680,'apple_Q20R',800,1960,(180,479,1640,2304),extra=('pear_Q20L',1560,1960,1.0)),
-   scene('table','hero_pear',600,1720,520,'pear_Q20L',300,1790,(0,304,1600,2304))]
-K=dict(d='b/',pre='dayb')
-o+=[scene('bag','hero_apple',1250,2000,760,'apple_Q20L',830,2090,(180,479,1640,2304),**K),
-    scene('door','hero_pear',620,2060,760,'pear_Q20R',1070,2150,(60,479,1520,2304),**K),
-    scene('play','hero_apple',1280,1960,700,'apple_Q20R',880,2070,(200,479,1660,2304),extra=('pear_Q20L',1560,2110,1.0),**K),
-    scene('table','hero_pear',620,1900,620,'pear_Q20L',290,1990,(0,304,1600,2304),**K)]
-S=Image.new('RGB',(4*545,1360),'#fff')
-for i,im in enumerate(o): S.paste(im.resize((540,675)),((i%4)*545,(i//4)*680))
-S.save('/tmp/claude-0/-home-claude/e7527494-abf1-5934-866f-fc04bae11c7b/scratchpad/day2.jpg',quality=86)
+import sys; sys.path.insert(0, '/home/claude/oaseed-site')
+from unit import unit
+U = {'apple': unit('apple'), 'pear': unit('pear')}
+def scene(name, fl, cx, base, w, crop, d='', pre='day'):
+    bg = Image.open('/home/claude/day_bg/' + d + name + '.png').convert('RGBA'); u = U[fl]; u = u.resize((int(w), int(u.height * w / u.width)), Image.LANCZOS)
+    x, y = int(cx - u.width / 2), int(base - u.height)
+    s = Image.new('RGBA', bg.size, (0, 0, 0, 0)); ImageDraw.Draw(s).ellipse((x + u.width * .03, base - u.height * .10, x + u.width * .98, base + u.height * .03), fill=(60, 15, 5, 110)); bg.alpha_composite(s.filter(ImageFilter.GaussianBlur(28)))
+    bg.alpha_composite(u, (x, y)); out = bg.convert('RGB').crop(crop).resize((1080, 1350), Image.LANCZOS); out.save(f'/home/claude/oaseed-site/assets/v28/{pre}_{name}.webp', quality=86, method=6); return out
+o = [scene('bag', 'apple', 1130, 2050, 840, (60, 479, 1520, 2304)), scene('door', 'pear', 700, 2050, 840, (150, 479, 1610, 2304)),
+     scene('play', 'apple', 1230, 1990, 820, (180, 479, 1640, 2304)), scene('table', 'pear', 520, 1790, 640, (0, 304, 1600, 2304))]
+K = dict(d='b/', pre='dayb')
+o += [scene('bag', 'apple', 1230, 2100, 840, (180, 479, 1640, 2304), **K), scene('door', 'pear', 680, 2150, 840, (60, 479, 1520, 2304), **K),
+      scene('play', 'apple', 1250, 2080, 820, (200, 479, 1660, 2304), **K), scene('table', 'pear', 520, 1990, 700, (0, 304, 1600, 2304), **K)]
+S = Image.new('RGB', (4 * 545, 1360), '#fff')
+for i, im in enumerate(o): S.paste(im.resize((540, 675)), ((i % 4) * 545, (i // 4) * 680))
+S.save('/tmp/claude-0/-home-claude/e7527494-abf1-5934-866f-fc04bae11c7b/scratchpad/day3.jpg', quality=86)

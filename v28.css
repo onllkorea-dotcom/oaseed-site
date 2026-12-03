@@ -102,3 +102,4 @@ footer{background:var(--ink);color:var(--cr);padding:56px 0 64px;font-size:14px}
 .scp figcaption{padding:18px 20px 22px;position:relative}.scp figcaption b{position:absolute;top:-30px;left:16px;font-family:var(--disp);font-weight:900;font-size:22px;background:var(--ink);color:var(--y);width:48px;height:48px;border-radius:50%;display:grid;place-items:center}
 .scp h3{margin-top:14px;font-size:19px}.scp p{font-size:15px}
 @media (max-width:900px){.g4.pic{grid-template-columns:1fr 1fr;gap:12px}.scp h3{font-size:16px}.scp p{font-size:13.5px}.scp figcaption{padding:14px 14px 18px}}
+.pdv .un{width:86%;filter:drop-shadow(0 16px 12px rgba(0,0,0,.26))}
