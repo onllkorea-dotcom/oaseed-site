@@ -141,7 +141,7 @@ html = f'''<!doctype html><html lang="ko" data-lang="ko"><head><meta charset="ut
 </div></section>
 
 <section id="gallery" class="gallery">
- <div class="wrap"><p class="kick">{t('포스터','Posters')}</p><h2>{t('색으로 먼저 인사합니다.','We say hello in color first.')}</h2>
+ <div class="wrap"><p class="kick">{t('포스터','Posters')}</p><h2>{t('다양한 공간에서 함께 하겠습니다.','With you, in all kinds of places.')}</h2>
  <p class="lead">{t('인스타그램에 올리는 포스터입니다. 눌러서 크게 보세요.','Posters from our Instagram. Tap one to see it larger.')}</p></div>
  {wall(COLS) if THEME else row(B)+row(C,'rev')}
  <div class="wrap c"><a class="btn" href="{IG}" target="_blank" rel="noopener">@oaseed.official</a></div>
