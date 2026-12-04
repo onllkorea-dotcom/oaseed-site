@@ -10,7 +10,7 @@
 .h2v{position:absolute;z-index:2;animation:rise .9s cubic-bezier(.2,.8,.2,1) .15s both}@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.96)}to{opacity:1;transform:none}}
 .h2v img{filter:drop-shadow(0 18px 12px rgba(40,10,0,.32))}.h2v .h-box{position:static;width:100%}
 
-@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-9px) rotate(calc(var(--r)*.5))}}
+
 /* 포스터 벽 · 띠 */
 .wall5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;height:860px;overflow:hidden;margin-top:44px;padding:0 16px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 91%,transparent 100%)}
 .wc{overflow:hidden}.wci{display:flex;flex-direction:column;gap:16px;animation:vup 80s linear infinite}.wc.dn .wci{animation-name:vdn;animation-duration:95s}

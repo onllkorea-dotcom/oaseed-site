@@ -19,10 +19,12 @@ def match(pouch, box, hue):
     a = np.asarray(pouch).astype(np.float32) / 255; h = mc.rgb_to_hsv(a[..., :3]); h[..., 1] = np.clip(h[..., 1] * ks, 0, 1); h[..., 2] = np.clip(h[..., 2] * kv, 0, 1)
     rgb = mc.hsv_to_rgb(h); out = np.dstack([rgb, a[..., 3:]]); print('  색 맞춤', hue, 'box S,V=%.2f,%.2f pouch S,V=%.2f,%.2f → ×%.2f, ×%.2f' % (sb, vb, sp, vp, ks, kv))
     return Image.fromarray((out * 255).astype(np.uint8), 'RGBA')
+FRONT_H = 0.90   # 정면 렌더에서 상자 앞면이 차지하는 높이 비율(윗면·그림자 제외)
 HUE = {'apple': (0.20, 0.42), 'pear': (0.72, 0.90)}
 def unit(fl, W=1300):
-    b = cut(G % f'hero_{fl}'); b = b.resize((W, int(b.height * W / b.width)), Image.LANCZOS)
-    p = match(cut(P % f'{fl}_Q20R'), b, HUE[fl]); ph = int(b.height * 0.86 * 0.87 * 1.06); p = p.resize((int(p.width * ph / p.height), ph), Image.LANCZOS)
+    # 12-04 11:05 '파우치가 계속 비스듬히 놓여지는 원인 파악' → 상자는 정면 렌더(front_*, 회전 0도), 파우치는 정면 스틸(F00)만. 추가 회전 0.
+    b = cut(G % f'front_{fl}'); b = b.resize((W, int(b.height * W / b.width)), Image.LANCZOS)
+    p = match(cut(P % f'{fl}_F00'), b, HUE[fl]); ph = int(b.height * FRONT_H * 0.87 * 1.06); p = p.resize((int(p.width * ph / p.height), ph), Image.LANCZOS)
     C = Image.new('RGBA', (W + 260, b.height + 90), (0, 0, 0, 0)); C.alpha_composite(b, (0, 0))
     px, base = int(W * 0.66), b.height + 46
     s = Image.new('RGBA', C.size, (0, 0, 0, 0)); d = ImageDraw.Draw(s); d.ellipse((px + 20, base - 34, px + p.width * 1.55, base + 20), fill=(45, 12, 4, 165)); C.alpha_composite(s.filter(ImageFilter.GaussianBlur(15)))
